@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>箱根駅伝2027 観戦ノート</title>
-<meta name="claude:search" content="第103回箱根駅伝の観戦アプリ。出場21チームの区間エントリーと補欠、区間記録、注目選手、前回成績を、速報・区間・大学・注目・記録のタブで切り替えて見る。当日変更と区間結果が入ると順位表が更新される。朱色の空に白い山の高低図が目印。Hakone Ekiden 2027 guide, roster and live results.">
+<meta name="claude:search" content="第103回箱根駅伝の観戦アプリ。出場21チームの区間エントリーと補欠、区間記録、注目選手、前回成績を、速報・区間・大学・注目・記録のタブで切り替え、選手名を押すと選手の詳細が開く。当日変更と区間結果が入ると順位表が更新される。朱色の空に白い山の高低図が目印。Hakone Ekiden 2027 guide, roster and live results.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181210);--ink:light-dark(#1d1412,#f6ece8);--sub:light-dark(#6b5a55,#bba9a3);--line:light-dark(#eaded9,#3a2c28);--soft:light-dark(#fdf1ec,#271b18);--red:light-dark(#c9300f,#ff8563);--sky:light-dark(#c9300f,#8f2009);--sun:light-dark(#e65a31,#b5381a);--blue:light-dark(#0b4fc4,#8db6ff)}
@@ -33,7 +33,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav .w{display:flex;padding-inline:6px}
 nav button{flex:1;height:48px;border:0;background:none;font-weight:700;color:var(--sub);border-bottom:4px solid transparent;font-size:15px}
 nav button[aria-current=true]{color:var(--ink);border-color:var(--red)}
-main{padding-block:24px 64px}
+main{scroll-margin-top:50px;padding-block:24px 64px}
 </style>
 <header class="hero"><div class="w"><h1>箱根駅伝 2027</h1><p id="stat">第103回大会　往路1月2日・復路1月3日　8時スタート</p><p id="upd">エントリーは12月29日発表分</p></div>
 <div class="mt"><i class="sun"></i><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--bg)" d="M0 284 90 280 130 276 165 258 185 272 200 262 235 282 300 284 350 278 400 276C425 268 440 235 455 180 466 138 474 92 484 62L492 74 500 82 508 74 516 62C526 92 534 138 545 180 560 235 575 268 600 276L650 278 700 284 755 270 775 282 800 262 815 272 835 258 870 276 1000 284V301H0Z"/></svg><span style="left:16px;bottom:24px">大手町</span><span style="left:50%;top:2px;transform:translateX(-50%)">芦ノ湖</span><span style="right:16px;bottom:24px">大手町</span></div></header>
@@ -58,6 +58,7 @@ input[type=search]{width:100%;height:48px;border:2px solid var(--ink);border-rad
 .w1{padding:14px 0;border-bottom:1px solid var(--line)}.w1 p{font-size:15px}
 .note{background:var(--soft);padding:14px 16px;border-radius:8px;margin:14px 0}
 .note ul{margin:4px 0 0;padding-left:1.2em}
+.pl{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:4px;color:inherit;min-height:28px}[data-p]{cursor:pointer}.why{font-size:14px;line-height:1.5;margin-top:3px}.ph{border-bottom:6px solid;padding:6px 0 12px;margin-bottom:14px}.ph h2{font-size:34px}
 .lk{border:0;background:none;padding:0;text-align:left;font-weight:700}
 </style>
 <main class="w" id="main"></main>
@@ -93,8 +94,45 @@ const PREV=Object.fromEntries(`飯田翔大2-10 小河原陽琉1-16 佐藤愛斗
 const PB=[['シャドラック・キップケメイ','27:20.05'],['前田和摩','27:21.52'],['楠岡由浩','27:30.33'],['スティーブン・ムチーニ','27:34.32'],['野中恒亨','27:36.64'],['岡田開成','27:37.06'],['藤田大智','27:40.50'],['ブライアン・キピエゴ','27:41.81'],['小池莉希','27:44.33'],['三宅悠斗','27:44.45'],['本間颯','27:45.05'],['永本脩','27:46.43'],['飯田翔大','27:51.51'],['濵口大和','27:53.85'],['佐藤愛斗','27:55.93'],['髙石樹','27:57.71'],['小河原陽琉','27:57.76'],['山口竣平','27:59.47'],['黒田然','28:04.33']];
 const PBM=Object.fromEntries(PB);
 const WATCH=[['優勝争いの中心',[['工藤慎作','4年連続の5区へ。ハーフ1時間0分06秒、全日本8区で区間1位。山の主役候補。'],['鈴木琉胤','前回4区を1時間0分01秒で走り区間賞。今回はエースの集まる2区。'],['増子陽太','早稲田の強力1年生トリオの一人。いきなり往路4区を任された。'],['本田桜二郎','全日本1区で区間2位の1年生。1区で流れを作る役。'],['飯田翔大','4連覇を狙う青学の2区。前回10位からの巻き返しなるか。'],['榅山一颯','全日本1区の区間賞ランナー。青学のスタート役。'],['髙石樹','1年生だった前回に5区4位。工藤との山上り対決に注目。'],['本間颯','3区で2年連続区間賞。3年連続がかかる。'],['岡田開成','前回4区2位。区間賞までわずかだった4区に再登場。']]],
-['補欠から出てくるか',[['野中恒亨','前回3区3位、出雲4区2位の國學院のエース格。投入区間が最大の焦点。'],['小池莉希','前回6区を56分48秒で区間賞。区間記録まであと1秒だった。'],['藤田大智','中央の駅伝主将。前回1区2位で集団を引っ張った。'],['石川浩輝','1年生で6区3位、今季は出雲1区2位。山下りの切り札。'],['平松享祐','前回4区3位の青学4年生。'],['飯國新太','前回8区2位、今季全日本4区で区間1位。'],['玉目陸','前回7区2位。順天堂の復路の要。'],['新妻遼己','早稲田の1年生トリオの一人。往路投入があるか。'],['スティーブン・ムチーニ','前回2区5位の留学生。創価の反撃役。'],['桑田駿介','前回2区8位。駒澤の往路の軸になれる存在。'],['松尾航希','上尾ハーフをU20日本最高で制した帝京の1年生。']]],
+['当日変更と補欠の主力',[['野中恒亨','前回3区3位、出雲4区2位。國學院の主将でエース。'],['小池莉希','前回6区を56分48秒で区間賞。区間記録まであと1秒だった。'],['藤田大智','中央の駅伝主将。前回1区2位で集団を引っ張った。'],['石川浩輝','1年生だった前回に6区3位。今季は出雲1区2位。'],['平松享祐','前回4区3位の青学4年生。'],['飯國新太','前回8区2位、今季全日本4区で区間1位。'],['玉目陸','前回7区2位。順天堂の復路の要。'],['新妻遼己','早稲田の強力1年生トリオの一人。'],['スティーブン・ムチーニ','前回2区5位の留学生。創価の反撃役。'],['桑田駿介','前回2区8位。駒澤の往路の軸になれる存在。'],['松尾航希','上尾ハーフをU20日本最高で制した帝京の1年生。']]],
 ['区間の上位候補と各校の顔',[['シャドラック・キップケメイ','10000mは今大会の登録選手で最速。前回2区2位。'],['前田和摩','10000mは日本人登録選手で最速。2度目の2区で前回11位を超えたい。'],['楠岡由浩','11月に10000m日本人学生歴代4位。前回2区20位の雪辱へ。'],['ブライアン・キピエゴ','予選会の個人トップ。前回2区3位。'],['吉岡大翔','順天堂のエース。2年続けて2区に登録。'],['鈴木大翔','出雲1区で区間賞を取った駒澤の1年生。'],['松井海斗','前回1区3位。東洋のシード返り咲きへ先陣を切る。'],['永本脩','10000m27分46秒の東海のエース。前回の5区から2区へ。'],['小平敦之','前回9区2位。早稲田の復路を締める4年生。'],['柴田侑','前回1区6位。城西の2区を担う。'],['市川大世','中央学院のエースとして2年連続で2区に登録。'],['大岩蓮','神奈川の主将。前回6区5位。'],['夏見虹郎','前回10区7位。今回は日体大の1区。'],['棟方一楽','大東文化の4年生。前回の2区から3区へ。'],['上山詩樹','専修の注目選手。最終学年で3区に登録。'],['野田晶斗','2年ぶり出場の法政で2区を任された4年生。'],['成沢翔英','慶應義塾大から学生連合の3区に登録。']]]];
+const SEE=Object.fromEntries(`工藤慎作|過去の5区でも区間2位と3位。得意の山で前を追うのか、逃げるのか。早稲田の往路優勝を左右する。
+鈴木琉胤|前回の4区は区間記録まであと1秒だった。各校のエースや留学生が並ぶ2区で、どこまで前で渡せるか。
+増子陽太|1区本田、3区新妻と合わせて1年生3人が往路を走る。5区工藤へいい位置で渡す役目。
+本田桜二郎|大舞台の1区でも先頭集団に残れるか。2区鈴木へ好位置でつなぎたい。
+飯田翔大|10000mは27分51秒51。前回も2区を経験しており、黒田朝日が抜けた青学の往路を支える。
+榅山一颯|前回の青学は1区16位と出遅れた。全日本の勢いで流れを変えられるか。
+髙石樹|10000mは27分57秒71まで伸びた。國學院の初優勝には、山で離されないことが欠かせない。
+本間颯|前回は1時間0分08秒。ヴィンセントの持つ区間記録59分25秒に近づけるか。
+岡田開成|10000m27分37秒06は今大会の日本人選手で上位。区間記録は1時間0分00秒。
+野中恒亨|10000m27分36秒64。当日変更で4区へ入り、勝負どころの5区の前で攻める役を担う。
+小池莉希|3年間走った経験を持つ最終学年。得意の下りの6区ではなく、当日変更で山上りの5区に回った。
+藤田大智|10000m27分40秒50。当日変更でエース区間の2区へ。前回の1区からさらに重い役目になる。
+石川浩輝|6区は遠藤大成が登録されている。3日朝の変更で山下りに入るかが見もの。
+平松享祐|当日変更で前回と同じ4区へ。専修の双子の兄、平松龍青も4区を走る。
+飯國新太|当日変更で2区へ。復路の8区で好走した前回から、エース区間へ役割が変わった。
+玉目陸|7区には永原颯磨が登録されている。3日朝の変更で復路に入るか。
+新妻遼己|当日変更で3区へ。本田、増子とそろって往路を走る。
+スティーブン・ムチーニ|10000m27分34秒32。当日変更で2年続けて2区を走る。
+桑田駿介|往路の変更では起用されなかった。復路のどこで使うかに注目。
+松尾航希|当日変更で3区へ。初めての箱根で、いきなり往路を任された。
+シャドラック・キップケメイ|10000m27分20秒05。自身も届いていない1時間5分09秒の2区記録に挑む。
+前田和摩|10000m27分21秒52のスピードを、起伏のある23.1kmで生かせるか。
+楠岡由浩|10000m27分30秒33。力を出し切れなかった前回から、どこまで順位を上げるか。
+ブライアン・キピエゴ|10000m27分41秒81。2年続けての2区で、チームを上位へ引き上げたい。
+吉岡大翔|最終学年の集大成。前回9位の2区で、もう一段上を狙う。
+鈴木大翔|3区は中央の本間、早稲田の新妻、帝京の松尾もそろう。1年生の力試しの場になる。
+松井海斗|前回のチームは14位でシードを逃した。1区で上位に入り、流れを作りたい。
+永本脩|前回は5区13位。スピードを生かせる平地のエース区間で勝負する。
+小平敦之|登録は3日の9区。前回と同じ区間で、優勝争いの終盤を任される。
+柴田侑|前回2区の区間記録を出したキムタイが抜け、代わりにエース区間へ入る。
+市川大世|前回は2区15位。同じ区間で前回の自分を超えられるか。
+大岩蓮|登録は3日の6区。前回5位の山下りで、シード圏を狙う位置へ押し上げたい。
+夏見虹郎|前回のアンカーが、今回はスタートの1区に回る。
+棟方一楽|前回は2区17位。今季の全日本で7位に入ったチームの勢いをつなぐ。
+上山詩樹|専修は2区にマイナ・ダンカンが入る。その流れを3区で受ける。
+野田晶斗|留学生や各校のエースが並ぶ2区。粘ってつなげるか。
+成沢翔英|連合はオープン参加で順位がつかない。個人の走りが見どころ。`.split('\n').map(l=>l.split('|')));
 const WM={};WATCH.forEach(g=>g[1].forEach(([n,w])=>WM[n]=w));
 const G=[null,['大手町','鶴見',21.3,'1:00:28','青木瑠郁','國學院大',2026,'青木瑠郁','國學院大','1:00:28','ほぼ平坦。終盤の六郷橋からの仕掛けが見どころ。'],['鶴見','戸塚',23.1,'1:05:09','ヴィクター・キムタイ','城西大',2026,'キムタイ','城西大','1:05:09','エースが集まる「花の2区」。権太坂と、最後の「戸塚の壁」が勝負どころ。'],['戸塚','平塚',21.4,'59:25','イェゴン・ヴィンセント','東京国際大',2020,'本間颯','中央大','1:00:08','前半は下り、後半は海沿いの湘南路。風の影響を受けやすい。'],['平塚','小田原',20.9,'1:00:00','イェゴン・ヴィンセント','東京国際大',2023,'鈴木琉胤','早稲田大','1:00:01','細かな起伏が続く。5区へいい位置で渡すためのつなぎ以上の区間。'],['小田原','芦ノ湖',20.8,'1:07:16','黒田朝日','青山学院大',2026,'黒田朝日','青山学院大','1:07:16','標高差800m超の山上り。順位が最も大きく動く。'],['芦ノ湖','小田原',20.8,'56:47','野村昭夢','青山学院大',2025,'小池莉希','創価大','56:48','最初に少し上り、あとは一気の山下り。終盤の平地で脚が残るか。'],['小田原','平塚',21.3,'1:00:43','佐藤圭汰','駒澤大',2025,'高山豪起','國學院大','1:00:54','復路では走りやすい区間。朝から昼への気温上昇に注意。'],['平塚','戸塚',21.4,'1:03:45','塩出翔太','青山学院大',2026,'塩出翔太','青山学院大','1:03:45','海沿いを抜け、後半に遊行寺の坂が待つ。'],['戸塚','鶴見',23.1,'1:07:15','中村唯翔','青山学院大',2022,'佐藤有一','青山学院大','1:07:38','2区の裏返しで「復路のエース区間」。シード争いも激しくなる。'],['鶴見','大手町',23,'1:07:31','佐藤圭汰','駒澤大',2026,'佐藤圭汰','駒澤大','1:07:31','ビル街を抜けて大手町へ。優勝と、10位までのシード権が決まる。']];
 const LAST=[['青山学院大','10:37:34','5:18:08','5:19:26'],['國學院大','10:40:07','5:20:02','5:20:05'],['順天堂大','10:43:55','5:21:49','5:22:06'],['早稲田大','10:44:29','5:18:26','5:26:03'],['中央大','10:44:31','5:19:44','5:24:47'],['駒澤大','10:44:50','5:23:00','5:21:50'],['城西大','10:46:17','5:20:20','5:25:57'],['創価大','10:51:40','5:24:02','5:27:38'],['帝京大','10:53:15','5:30:25','5:22:50'],['日本大','10:53:56','5:25:00','5:28:56'],['中央学院大','10:54:51','5:26:22','5:28:29'],['東海大','10:55:01','5:26:10','5:28:51'],['神奈川大','10:55:09','5:28:25','5:26:44'],['東洋大','10:56:27','5:28:55','5:27:32'],['日本体育大','10:56:42','5:30:04','5:26:38'],['東京国際大','10:58:16','5:30:45','5:27:31'],['山梨学院大','10:58:20','5:27:28','5:30:52'],['東京農業大','11:01:12','5:28:02','5:33:10'],['大東文化大','11:04:57','5:30:43','5:34:14'],['立教大','11:05:58','5:33:05','5:32:53']];
@@ -106,7 +144,7 @@ const fmt=s=>{const h=s/3600|0,m=(s%3600)/60|0,x=Math.round(s%60);return(h?h+':'
 const norm=s=>s.replace(/[髙]/g,'高').replace(/[﨑]/g,'崎').replace(/[濵濱]/g,'浜').replace(/[邉邊]/g,'辺').replace(/[齋齊]/g,'斎').replace(/國/g,'国').replace(/學/g,'学').replace(/澤/g,'沢').replace(/廣/g,'広').replace(/[・\s]/g,'').toLowerCase();
 const load=(k,d)=>{try{return localStorage.getItem('hk27-'+k)||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('hk27-'+k,v)}catch{}};
 const TABS=[['live','速報'],['legs','区間'],['teams','大学'],['watch','注目'],['records','記録']];
-const S={tab:'live',leg:1,team:TM[load('team','')]?load('team'):'aogaku',q:'',all:false,only:false};
+const S={tab:'live',leg:1,p:'',from:'',team:TM[load('team','')]?load('team'):'aogaku',q:'',all:false,only:false};
 const D={status:null,changes:[],legs:{}};
 const items=x=>Array.isArray(x)?x.filter(r=>r&&TM[r.team]):[];
 const eff=t=>{const L=t.L.map(r=>({...r})),sub=t.S.map(r=>({...r}));for(const c of D.changes){if(c.team!==t.id||!(c.leg>=1&&c.leg<=10))continue;const k=sub.findIndex(r=>norm(r.n)===norm(String(c.in)));const out=L[c.leg-1];if(k<0)continue;L[c.leg-1]={...sub[k],chg:out.n};sub.splice(k,1);sub.push({...out,off:c.leg})}return{L,S:sub}};
@@ -114,11 +152,15 @@ const rows=l=>items(D.legs[l]?.rows);
 const lastLeg=()=>{for(let l=10;l;l--)if(rows(l).some(r=>r.total))return l;return 0};
 const rec=l=>{let b={t:G[l][3],n:G[l][4],s:G[l][5],y:G[l][6]};for(const r of rows(l)){const s=sec(r.time);if(s&&s<sec(b.t))b={t:r.time,n:r.name||eff(TM[r.team]).L[l-1].n,s:TM[r.team].n,y:2027,nw:1}}return b};
 const find=n=>{for(const t of T){const e=eff(t);let i=e.L.findIndex(r=>r.n===n);if(i>=0)return{t,r:e.L[i],leg:i+1};i=e.S.findIndex(r=>r.n===n);if(i>=0)return{t,r:e.S[i],leg:0}}};
+const PID={};T.forEach(t=>t.L.concat(t.S).forEach((x,i)=>PID[x.n]=t.id+'-'+(i+1)));
+const PN=Object.fromEntries(Object.entries(PID).map(([n,i])=>[i,n]));
+const pl=n=>PID[n]?`<button class="lk pl" data-p="${PID[n]}">${E(n)}</button>`:E(n);
+const dp=n=>PID[n]?` data-p="${PID[n]}"`:'';
 const sash=t=>`<i class="sash" style="background:${t.c}"></i>`;
 const star=n=>WM[n]?'<span class="star">注目</span>':'';
 const info=(r)=>{const p=PREV[r.n],a=[];if(r.chg)a.push(`<span class="new">当日変更（登録は${E(r.chg)}）</span>`);if(r.off)a.push(`${r.off}区の登録から変更`);if(p)a.push(`前回${p[0]}区${p[1]}位`);if(PBM[r.n])a.push(`1万m ${PBM[r.n]}`);return a.join('、')};
 const mine=(t,l)=>rows(l).find(r=>r.team===t.id);
-function person(t,r,left,right){return`<div class="row">${sash(t)}<div><div class="nm">${E(r.n)}<span class="s">（${r.g}年）</span>${star(r.n)}</div><div class="tm">${left}</div></div><div class="r">${right}</div></div>`}
+function person(t,r,left,right){return`<div class="row"${dp(r.n)}>${sash(t)}<div><div class="nm">${pl(r.n)}<span class="s">（${r.g}年）</span>${star(r.n)}</div><div class="tm">${left}</div>${WM[r.n]?`<div class="why">${WM[r.n]}</div>`:''}</div><div class="r">${right}</div></div>`}
 const tl=t=>`<button class="lk" data-team="${t.id}">${t.n}</button>`;
 const tbl=(h,b)=>`<table><thead><tr>${h.map(x=>`<th${x[0]==='>'?' class="r"':''}>${x.replace('>','')}</th>`).join('')}</tr></thead><tbody>${b}</tbody></table>`;
 
@@ -139,23 +181,41 @@ legs(){const l=S.leg,g=G[l],R=rec(l),res=rows(l).length;let L=T.map(t=>({t,r:eff
  return`<h2>${l}区　${g[0]} → ${g[1]}</h2><p>${g[10]}</p><div class="fact"><div><span>距離</span><b>${g[2].toFixed(1)}km</b></div><div><span>区間記録${R.nw?'（今大会で更新）':''}</span><b>${E(R.t)}</b><span>${E(R.n)}　${R.s}・${R.y}年</span></div><div><span>前回の区間賞</span><b>${g[9]}</b><span>${g[7]}　${g[8]}</span></div></div><div class="head"><h3 style="margin:8px 0">${res?'区間結果':'出場選手'}</h3><button class="btn" id="only" aria-pressed="${S.only}">注目選手だけ</button></div><div class="two">`+(L.map(({t,r,m})=>{if(m?.name)r=norm(m.name)===norm(r.n)?r:{n:m.name,g:r.g};const s=sec(m?.time),op=t.id==='rengo';if(s&&!op)p++;return person(t,r,t.n+(AFF[r.n]?`・${AFF[r.n]}`:'')+(info(r)?'<br>'+info(r):''),s?`<span class="big">${op?'参考':(m.rank||p)+'位'}</span><br>${E(m.time)}${s<rs?'<br><span class="new">区間新</span>':''}`:'')}).join('')||'<p>この区間に注目選手の登録はありません。</p>')+'</div>'},
 teams(){let h=`<div class="head"><h2>出場21チーム</h2><button class="btn" id="all" aria-pressed="${S.all}">全校を表で見る</button></div><p style="margin-top:14px"><input type="search" id="q" aria-label="選手を検索" placeholder="選手名・大学名で検索" value="${E(S.q)}"></p><div id="tb">${V.tb()}</div>`;return h},
 tb(){const q=norm(S.q);if(q){const o=[];T.forEach(t=>{const e=eff(t),hit=norm(t.n).includes(q);e.L.forEach((r,i)=>(hit||norm(r.n).includes(q))&&o.push(person(t,r,t.n+(info(r)?'<br>'+info(r):''),`<span class="big">${i+1}区</span>`)));e.S.forEach(r=>(hit||norm(r.n).includes(q))&&o.push(person(t,r,t.n+(info(r)?'<br>'+info(r):''),'補欠')))});return`<p class="s" style="margin:12px 0">${o.length}人</p><div class="two">${o.join('')||'<p>該当する選手がいません。姓だけでも検索できます。</p>'}</div>`}
- if(S.all)return`<div class="scroll" style="margin-top:14px"><table class="mx"><thead><tr><th>大学</th>${G.slice(1).map((g,i)=>`<th>${i+1}区</th>`).join('')}</tr></thead><tbody>${T.map(t=>`<tr><td>${tl(t)}</td>${eff(t).L.map(r=>`<td${WM[r.n]?' style="color:var(--red);font-weight:700"':''}>${E(r.n)}(${r.g})${r.chg?'<span class="new"> 変</span>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="s">赤字は注目選手、「変」は当日変更です。</p>`;
+ if(S.all)return`<div class="scroll" style="margin-top:14px"><table class="mx"><thead><tr><th>大学</th>${G.slice(1).map((g,i)=>`<th>${i+1}区</th>`).join('')}</tr></thead><tbody>${T.map(t=>`<tr><td>${tl(t)}</td>${eff(t).L.map(r=>`<td${WM[r.n]?' style="color:var(--red);font-weight:700"':''}>${pl(r.n)}(${r.g})${r.chg?'<span class="new"> 変</span>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="s">赤字は注目選手、「変」は当日変更です。</p>`;
  const t=TM[S.team],e=eff(t),l=lastLeg(),n=l&&mine(t,l);const f=[['前回',t.prev?(+t.prev?t.prev+'位':'参考記録'):'不出場'],['出雲',t.izu&&t.izu+'位'],['全日本',t.zen&&t.zen+'位'],['予選会',t.yo&&t.yo+'位'],['1万m平均',t.avg]].filter(x=>x[1]);
  if(n?.total)f.unshift([l+'区終了時点',(n.pos?n.pos+'位　':'')+E(n.total)]);
  return`<div class="chips">${T.map(x=>`<button data-team="${x.id}" aria-pressed="${x.id===S.team}">${x.n}</button>`).join('')}</div><h2 id="tn" style="border-bottom:6px solid ${t.c};padding-bottom:8px;scroll-margin-top:64px">${t.n}</h2><div class="fact">${f.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><div class="two"><section><h3 style="margin-top:12px">区間エントリー</h3>${e.L.map((r,i)=>{const m=mine(t,i+1);return person(t,r,(AFF[r.n]?AFF[r.n]+'　':'')+info(r),`<span class="big">${i+1}区</span>${m?.time?`<br>${E(m.time)}${m.rank?`（${E(m.rank)}位）`:''}`:''}`)}).join('')}</section><section><h3 style="margin-top:12px">補欠</h3>${e.S.map(r=>person(t,r,(AFF[r.n]?AFF[r.n]+'　':'')+info(r),'')).join('')}</section></div>`},
-watch(){return`<h2>注目選手</h2><p>実績と今季の成績から選びました。区間は当日変更を反映します。</p>`+WATCH.map(([h,a])=>`<h3>${h}</h3><div class="two">${a.map(([n,w])=>{const f=find(n);if(!f)return'';const m=f.leg&&mine(f.t,f.leg);return`<div class="w1"><div class="row" style="border:0;padding:0 0 4px">${sash(f.t)}<div><div class="nm">${n}<span class="s">（${f.r.g}年）</span></div><div class="tm">${f.t.n}</div></div><div class="r"><span class="big">${f.leg?f.leg+'区':'補欠'}</span>${m?.time?`<br>${E(m.time)}${m.rank?`（${E(m.rank)}位）`:''}`:''}</div></div><p>${w}</p></div>`}).join('')}</div>`).join('')+`<h3>1万m自己記録の上位</h3><p class="s">12月14日時点。エントリー選手のみ。</p>`+tbl(['','選手','区間','>記録'],PB.map(([n,t],i)=>{const f=find(n);return`<tr><td>${i+1}</td><td><b>${n}</b><br><span class="s">${f.t.n}</span></td><td>${f.leg?f.leg+'区':'補欠'}</td><td class="r">${t}</td></tr>`}).join(''))},
+player(){const n=PN[S.p],f=find(n);if(!f)return'<p>選手が見つかりません。</p>';const{t,r,leg}=f,e=eff(t),g=leg&&G[leg],m=leg&&mine(t,leg),p=PREV[n],k=PB.findIndex(x=>x[0]===n),o=m?.name&&norm(m.name)!==norm(n);
+ const F=[['今回',leg?leg+'区':'補欠',leg?`${g[0]} → ${g[1]}　${g[2].toFixed(1)}km`:r.off?r.off+'区の登録から変更':'3日朝の変更で復路に入る可能性があります']];
+ if(p)F.push(['前回',`${p[0]}区 ${p[1]}位`,p[1]===1?`記録 ${G[p[0]][9]}`:`区間賞は${G[p[0]][7]} ${G[p[0]][9]}`]);
+ if(k>=0)F.push(['1万m自己記録',PB[k][1],`エントリー選手中${k+1}位`]);
+ const s=!o&&sec(m?.time),d=s?s-sec(g[3]):0;
+ const riv=leg?T.map(x=>({t:x,r:eff(x).L[leg-1]})).filter(x=>x.r.n!==n&&WM[x.r.n]):[];
+ const all=e.L.concat(e.S).map(x=>x.n),i=all.indexOf(n);
+ return`<button class="btn" id="back">戻る</button><div class="ph" style="border-color:${t.c}"><h2 id="pn">${E(n)}${star(n)}</h2><p>${tl(t)}　${r.g}年${AFF[n]?'　'+AFF[n]:''}</p></div>`
+ +(s?`<div class="note"><b>今大会の結果</b><p class="big">${leg}区　${E(m.time)}${m.rank?`　区間${E(m.rank)}位`:''}</p><p>${d<0?`これまでの区間記録を${fmt(-d)}上回る区間新`:d?`区間記録まで ${fmt(d)}`:'区間タイ記録'}${m.pos?`。チームは通算${E(m.pos)}位`:''}</p></div>`:'')
+ +(WM[n]?`<h3 style="margin-top:16px">注目理由</h3><p>${WM[n]}</p><h3>見どころ</h3><p>${SEE[n]}</p>`:'')
+ +`<div class="fact">${F.map(x=>`<div><span>${x[0]}</span><b>${E(x[1])}</b><span>${E(x[2])}</span></div>`).join('')}</div>`
+ +(r.chg?`<p class="new">当日変更で出走（登録は${E(r.chg)}）</p>`:'')+(!p?'<p class="s">前回大会の出走記録は確認できていません。</p>':'')
+ +(g?`<h3>${leg}区はこんな区間</h3><p>${g[10]}</p><p class="s">区間記録　${E(rec(leg).t)}　${E(rec(leg).n)}（${rec(leg).s}・${rec(leg).y}年）</p><p style="margin-top:10px"><button class="btn" data-leg="${leg}">${leg}区の全選手を見る</button></p>`:'')
+ +(riv.length?`<h3>同じ${leg}区の注目選手</h3><div class="two">${riv.map(x=>person(x.t,x.r,x.t.n+(info(x.r)?'<br>'+info(x.r):''),'')).join('')}</div>`:'')
+ +`<h3>${t.n}のほかの選手</h3><div class="chips">${all.map((x,j)=>j===i?'':`<button data-p="${PID[x]}">${E(x)}　${j<10?j+1+'区':'補欠'}</button>`).join('')}</div>`},
+watch(){return`<h2>注目選手</h2><p>実績と今季の成績から選びました。区間は当日変更を反映します。名前を押すと詳細が開きます。</p>`+WATCH.map(([h,a])=>`<h3>${h}</h3><div class="two">${a.map(([n,w])=>{const f=find(n);if(!f)return'';const m=f.leg&&mine(f.t,f.leg);return`<div class="w1"${dp(n)}><div class="row" style="border:0;padding:0 0 4px">${sash(f.t)}<div><div class="nm">${pl(n)}<span class="s">（${f.r.g}年）</span></div><div class="tm">${f.t.n}</div></div><div class="r"><span class="big">${f.leg?f.leg+'区':'補欠'}</span>${m?.time?`<br>${E(m.time)}${m.rank?`（${E(m.rank)}位）`:''}`:''}</div></div><p><b>注目理由</b>　${w}</p><p><b>見どころ</b>　${SEE[n]}</p></div>`}).join('')}</div>`).join('')+`<h3>1万m自己記録の上位</h3><p class="s">12月14日時点。エントリー選手のみ。</p>`+tbl(['','選手','区間','>記録'],PB.map(([n,t],i)=>{const f=find(n);return`<tr><td>${i+1}</td><td>${pl(n)}<br><span class="s">${f.t.n}</span></td><td>${f.leg?f.leg+'区':'補欠'}</td><td class="r">${t}</td></tr>`}).join(''))},
 records(){return`<h2>区間記録</h2>`+tbl(['区間','保持者','>記録'],G.slice(1).map((g,i)=>{const r=rec(i+1);return`<tr><td class="big">${i+1}区</td><td><b>${E(r.n)}</b>${r.nw?' <span class="new">今大会で更新</span>':''}<br><span class="s">${r.s}・${r.y}年</span></td><td class="r big">${E(r.t)}</td></tr>`}).join(''))+`<h3>大会記録</h3><p>すべて前回の青山学院大が出した記録です。</p><div class="fact"><div><span>総合</span><b>10:37:34</b></div><div><span>往路</span><b>5:18:08</b></div><div><span>復路</span><b>5:19:26</b></div></div><h3>前回（第102回）の成績</h3>`+tbl(['','大学','>総合','>往路','>復路'],LAST.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td></tr>`).join(''))+`<p class="s">10位までが今大会のシード校。</p><h3>総合優勝の回数</h3><p class="s">第102回終了時点</p>`+WIN.map(([n,c])=>`<div style="display:grid;grid-template-columns:6.5em 1fr 3em;gap:10px;align-items:center;padding:5px 0"><span>${n}</span><span style="height:18px;background:var(--sky);width:${c/14*100}%"></span><b class="r">${c}回</b></div>`).join('')}};
 
 function head(){const st=D.status||{},n=Date.now(),a=Date.parse('2027-01-02T08:00+09:00'),b=Date.parse('2027-01-03T08:00+09:00');let s=st.headline;
  if(!s||(n<a&&st.phase==='before')){const d=a-n;s=d>0?`往路スタートまで ${d/36e5|0}時間${(d%36e5)/6e4|0}分`:n<b?'往路は1月2日8時にスタート。結果の反映を待っています':'結果の反映を待っています'}
  $('stat').textContent=s;$('upd').textContent=st.asOf?`最終更新 ${st.asOf}`:'エントリーは12月29日発表分'}
-function draw(){head();$('legs').innerHTML=G.slice(1).map((g,i)=>`<button data-leg="${i+1}" class="${rows(i+1).length?'done':''}" aria-pressed="${S.tab==='legs'&&S.leg===i+1}">${i+1}区</button>`).join('');$('nav').innerHTML=TABS.map(([k,n])=>`<button data-tab="${k}" aria-current="${S.tab===k}">${n}</button>`).join('');
+function draw(){head();$('legs').innerHTML=G.slice(1).map((g,i)=>`<button data-leg="${i+1}" class="${rows(i+1).length?'done':''}" aria-pressed="${S.tab==='legs'&&S.leg===i+1}">${i+1}区</button>`).join('');$('nav').innerHTML=TABS.map(([k,n])=>`<button data-tab="${k}" aria-current="${S.tab===k||(S.tab==='player'&&k===(/^(team)/.test(S.from)?'teams':/^leg/.test(S.from)?'legs':S.from||'watch'))}">${n}</button>`).join('');
  const f=document.activeElement?.id==='q';if(f&&S.tab==='teams')$('tb').innerHTML=V.tb();else $('main').innerHTML=V[S.tab]()}
-function route(){const h=location.hash.slice(1),m=h.match(/^leg-(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=10){S.tab='legs';S.leg=+m[1]}else if(h.startsWith('team-')&&TM[h.slice(5)]){S.tab='teams';S.team=h.slice(5)}else if(TABS.some(t=>t[0]===h))S.tab=h;draw()}
-const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
-addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,nav=document.querySelector('nav');
- if(d.tab){go(d.tab);if(scrollY>nav.offsetTop-1&&getComputedStyle(nav).position==='sticky')scrollTo(0,document.querySelector('.hero').offsetHeight+46)}
+function route(){const h=location.hash.slice(1),m=h.match(/^leg-(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=10){S.tab='legs';S.leg=+m[1]}else if(h.startsWith('team-')&&TM[h.slice(5)]){S.tab='teams';S.team=h.slice(5)}else if(h.startsWith('p-')&&PN[h.slice(2)]){S.tab='player';S.p=h.slice(2)}else if(TABS.some(t=>t[0]===h))S.tab=h;else if(!h&&S.tab==='player')S.tab='live';draw()}
+const pos={};const cur=()=>location.hash.slice(1)||'live';
+const go=h=>{pos[cur()]=scrollY;if(location.hash==='#'+h)route();else location.hash=h};
+addEventListener('hashchange',()=>{const was=S.tab;route();if(S.tab==='player')$('main').scrollIntoView();else if(was==='player'&&pos[cur()]!=null)scrollTo(0,pos[cur()])});
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-p]');if(!b)return;const d=b.dataset,nav=document.querySelector('nav');
+ if(d.p){if(S.tab!=='player')S.from=cur();go('p-'+d.p)}
+ else if(b.id==='back')go(S.from||'watch');
+ else if(d.tab){go(d.tab);if(scrollY>nav.offsetTop-1&&getComputedStyle(nav).position==='sticky')scrollTo(0,document.querySelector('.hero').offsetHeight+46)}
  else if(d.leg)go('leg-'+d.leg);
  else if(d.team){S.q='';S.all=false;S.team=d.team;save('team',d.team);go('team-'+d.team);$('tn')?.scrollIntoView()}
  else if(b.id==='only'){S.only=!S.only;draw()}else if(b.id==='all'){S.all=!S.all;S.q='';draw()}});
