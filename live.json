@@ -1,4 +1,162 @@
 {
-  "status": {"phase": "before", "headline": "", "asOf": "1月2日 3:10", "notes": []},
-  "changes": {"items": []}
+ "status": {
+  "phase": "before",
+  "headline": "往路の当日変更を発表、早稲田は3区に新妻遼己",
+  "asOf": "1月2日 7:47",
+  "notes": [
+   "早稲田は1区本田、3区新妻、4区増子と1年生3人が往路に出走",
+   "青山学院の平松享祐が4区へ。専修の双子の兄・龍青と同じ区間を走る",
+   "國學院は主将の野中恒亨を4区、飯國新太を2区に起用",
+   "創価は前回6区区間賞の小池莉希が5区の山上りへ"
+  ]
+ },
+ "changes": {
+  "items": [
+   {
+    "team": "aogaku",
+    "leg": 4,
+    "in": "平松享祐"
+   },
+   {
+    "team": "kokugakuin",
+    "leg": 2,
+    "in": "飯國新太"
+   },
+   {
+    "team": "kokugakuin",
+    "leg": 4,
+    "in": "野中恒亨"
+   },
+   {
+    "team": "waseda",
+    "leg": 3,
+    "in": "新妻遼己"
+   },
+   {
+    "team": "chuo",
+    "leg": 1,
+    "in": "柴田大地"
+   },
+   {
+    "team": "chuo",
+    "leg": 2,
+    "in": "藤田大智"
+   },
+   {
+    "team": "komazawa",
+    "leg": 2,
+    "in": "植阪嶺児"
+   },
+   {
+    "team": "komazawa",
+    "leg": 4,
+    "in": "小山翔也"
+   },
+   {
+    "team": "josai",
+    "leg": 3,
+    "in": "小林竜輝"
+   },
+   {
+    "team": "soka",
+    "leg": 2,
+    "in": "スティーブン・ムチーニ"
+   },
+   {
+    "team": "soka",
+    "leg": 4,
+    "in": "山口翔輝"
+   },
+   {
+    "team": "soka",
+    "leg": 5,
+    "in": "小池莉希"
+   },
+   {
+    "team": "teikyo",
+    "leg": 1,
+    "in": "小林咲冴"
+   },
+   {
+    "team": "teikyo",
+    "leg": 3,
+    "in": "松尾航希"
+   },
+   {
+    "team": "nihon",
+    "leg": 1,
+    "in": "首藤海翔"
+   },
+   {
+    "team": "nihon",
+    "leg": 4,
+    "in": "長澤辰朗"
+   },
+   {
+    "team": "toyo",
+    "leg": 5,
+    "in": "林柚杏"
+   },
+   {
+    "team": "chugaku",
+    "leg": 4,
+    "in": "長友英吾"
+   },
+   {
+    "team": "tokai",
+    "leg": 1,
+    "in": "中野純平"
+   },
+   {
+    "team": "tokai",
+    "leg": 4,
+    "in": "南坂柚汰"
+   },
+   {
+    "team": "senshu",
+    "leg": 2,
+    "in": "マイナ・ダンカン"
+   },
+   {
+    "team": "nodai",
+    "leg": 5,
+    "in": "菅野優空"
+   },
+   {
+    "team": "daito",
+    "leg": 2,
+    "in": "大濱逞真"
+   },
+   {
+    "team": "daito",
+    "leg": 4,
+    "in": "松浦輝仁"
+   },
+   {
+    "team": "kanagawa",
+    "leg": 3,
+    "in": "平川瑠星"
+   },
+   {
+    "team": "kanagawa",
+    "leg": 4,
+    "in": "新妻昂己"
+   },
+   {
+    "team": "nittai",
+    "leg": 3,
+    "in": "野手駈"
+   },
+   {
+    "team": "hosei",
+    "leg": 1,
+    "in": "星野泰地"
+   },
+   {
+    "team": "hosei",
+    "leg": 3,
+    "in": "野﨑翔太郎"
+   }
+  ]
+ }
 }
